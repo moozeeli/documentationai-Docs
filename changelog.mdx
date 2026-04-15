@@ -1,0 +1,130 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, new features, and improvements in lnce ali.
+---
+
+## Recent Releases
+
+Stay current with lnce ali's evolution. Review the latest updates below to see new capabilities, fixes, and enhancements. Each release includes detailed notes on changes that impact your integration.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time dashboard notifications for instant alerts on key events.
+- Introduced webhook support for custom event handling at `https://your-webhook-url.com/webhook`.
+
+## Improvements
+
+- Enhanced API response times by `>30%` under high load.
+- Updated dashboard UI with customizable themes using your brand color `#3B82F6`.
+
+## Bug Fixes
+
+- Resolved intermittent authentication failures during peak hours.
+- Fixed export functionality for large datasets exceeding 10,000 records.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched advanced analytics with customizable reports via `https://dashboard.example.com/analytics`.
+- Added multi-factor authentication (MFA) support for secure logins.
+
+## Bug Fixes
+
+- Corrected data sync issues between API endpoints and dashboard views.
+- Patched potential security vulnerability in token refresh logic.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Core API endpoints now available at `https://api.example.com/v1`.
+- Initial dashboard release with user management and basic metrics.
+
+## Breaking Changes
+
+- Updated request format: Replace `api_key` with `Authorization: Bearer YOUR_TOKEN`.
+
+</Update>
+
+## Upgrading to the Latest Version
+
+Follow these steps to upgrade your lnce ali integration smoothly. Test in a staging environment first.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Export your current configuration and data.
+
+  </Step>
+  <Step title="Update SDK" icon="download">
+    
+    Use the latest package version.
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install lnce-ali@1.2.0
+    ````
+    ````bash
+    yarn add lnce-ali@1.2.0
+    ````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Update Configuration" icon="settings">
+
+    Replace legacy `api_key` with bearer token authentication.
+
+    <ParamField header="Authorization" param-type="string" required="true">
+      Bearer `YOUR_TOKEN`
+    </ParamField>
+
+  </Step>
+  <Step title="Test Integration" icon="play-circle">
+
+    Verify endpoints like `https://api.example.com/v1/users`.
+
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  For breaking changes in v1.0.0, review the migration guide in your dashboard at `https://dashboard.example.com/docs/migration`.
+</Callout>
+
+## Upcoming Changes
+
+Watch for these enhancements in future releases:
+
+<Expandable title="v1.3.0 Preview" default-open="true">
+  - AI-powered insights in analytics.
+  - GraphQL API support alongside REST.
+</Expandable>
+
+## Resources
+
+Explore related documentation to get started or dive deeper.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart">
+    Set up lnce ali in minutes.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Full endpoint documentation.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication" horizontal>
+    Secure your API access.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration" horizontal>
+    Customize your setup.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  This changelog serves as a starter template. Customize entries to reflect your actual releases.
+</Callout>

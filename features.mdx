@@ -1,0 +1,135 @@
+---
+title: Core Features
+description: Explore the essential capabilities of lnce ali that help streamline project documentation and team collaboration.
+---
+
+## Overview
+
+lnce ali provides powerful tools to manage your project documentation efficiently. You can organize content hierarchically, collaborate with your team in real-time, track changes through version history, and quickly find information using advanced search features. These core capabilities ensure your docs stay current and accessible.
+
+<Columns cols={2}>
+  <Card title="Organize Documents" icon="folder" href="#organize">
+    Structure your docs with folders, tags, and custom hierarchies.
+  </Card>
+  <Card title="Collaborate Seamlessly" icon="users" href="#collaborate">
+    Share docs, add comments, and assign tasks to team members.
+  </Card>
+  <Card title="Track Versions" icon="git-branch" href="#versions">
+    View and revert changes with full version history.
+  </Card>
+  <Card title="Search Smartly" icon="search" href="#search">
+    Filter results by tags, dates, and content keywords.
+  </Card>
+</Columns>
+
+## Organize Your Documents
+
+Create a clear structure for your documentation using folders and tags. You start by setting up a workspace, then nest pages under parent documents for intuitive navigation.
+
+<Steps>
+  <Step title="Create Workspace" icon="home">
+    Navigate to your dashboard and select `New Workspace`.
+
+    ```bash
+    curl -X POST https://api.example.com/workspaces \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"name": "Project Docs"}'
+    ```
+  </Step>
+  <Step title="Add Folders" icon="folder-plus">
+    Drag and drop pages into folders or use the organization API.
+  </Step>
+  <Step title="Apply Tags" icon="tag">
+    Assign tags like `api`, `guide`, or `internal` for easy categorization.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming conventions like `v1.0-api-reference` to maintain order.
+</Callout>
+
+## Collaborate and Share
+
+Invite team members and control access levels. Share public links for external stakeholders or embed docs in other tools.
+
+<Tabs>
+  <Tab title="Team Invite" icon="mail">
+    Send invites via email or Slack integration.
+
+    <CodeGroup tabs="cURL,JavaScript">
+      ```bash
+      curl -X POST https://api.example.com/invites \
+        -H "Authorization: Bearer YOUR_API_KEY" \
+        -d '{"email": "team@company.com", "role": "editor"}'
+      ```
+      ```javascript
+      const response = await fetch('https://api.example.com/invites', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+        body: JSON.stringify({
+          email: 'team@company.com',
+          role: 'editor'
+        })
+      });
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Public Sharing" icon="share-2">
+    Generate read-only links with expiration dates.
+  </Tab>
+  <Tab title="Comments" icon="message-circle">
+    Enable inline comments for feedback loops.
+  </Tab>
+</Tabs>
+
+## Manage Version History
+
+Every edit creates a new version. You review diffs, restore previous states, or compare changes side-by-side.
+
+```mermaid
+graph TD
+    A[New Edit] --> B[Save Version]
+    B --> C[View History]
+    C --> D[Compare Diffs]
+    D --> E[Restore Version]
+```
+
+<Expandable title="Advanced Version Controls" default-open="false">
+  Use the API to fetch version lists programmatically.
+
+  ```javascript
+  const versions = await fetch('https://api.example.com/docs/my-page/versions', {
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` }
+  }).then(res => res.json());
+  
+  console.log(versions); // Array of version objects
+  ```
+</Expandable>
+
+## Search and Filter Content
+
+Quickly locate documents with full-text search supporting keywords, tags, and date ranges. Filter results to show only `published` docs or recent updates.
+
+| Filter Type | Example Query | Use Case |
+|-------------|---------------|----------|
+| Keyword    | `authentication` | Find login guides |
+| Tag        | `tag:api`     | API documentation |
+| Date       | `updated>2024-01-01` | Recent changes |
+| Status     | `status:draft` | Unpublished pages |
+
+<Callout kind="info">
+  Combine filters like `auth tag:guide updated>2024-01-01` for precise results.
+</Callout>
+
+## Next Steps
+
+Dive deeper into specific features.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart" horizontal>
+    Set up your first workspace in minutes.
+  </Card>
+  <Card title="API Reference" icon="code" href="/authentication" horizontal>
+    Integrate lnce ali with your apps.
+  </Card>
+</Columns>

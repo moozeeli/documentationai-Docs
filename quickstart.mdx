@@ -1,0 +1,134 @@
+---
+title: Quickstart Guide
+description: Get up and running with lnce ali by setting up your account and creating your first documentation space in under 5 minutes.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+<Callout kind="info">
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: `YOUR_API_KEY` if using API integrations
+</Callout>
+
+## Create Your Account
+
+Sign up for lnce ali in just a few steps.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Navigate to `https://dashboard.example.com` and click **Sign Up**.
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, password, and workspace name. Accept the terms.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox and click the verification link.
+  </Step>
+</Steps>
+
+## Set Up Your Initial Workspace
+
+Customize your workspace for documentation.
+
+<Tabs>
+  <Tab title="Web UI" icon="monitor">
+    <Steps>
+      <Step title="Add Team Members" icon="users">
+        Go to **Settings > Team** and invite collaborators via email.
+      </Step>
+      <Step title="Configure Branding" icon="palette">
+        Upload your logo and set the primary color to `#3B82F6`.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="API Setup" icon="code">
+    Use the API to initialize programmatically.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const response = await fetch('https://api.example.com/v1/workspaces', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer YOUR_API_KEY`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: 'My Docs Workspace',
+          branding: { color: '#3B82F6' }
+        })
+      });
+      ```
+      ```python
+      import requests
+
+      response = requests.post(
+        'https://api.example.com/v1/workspaces',
+        headers={
+          'Authorization': 'Bearer YOUR_API_KEY',
+          'Content-Type': 'application/json'
+        },
+        json={
+          'name': 'My Docs Workspace',
+          'branding': {'color': '#3B82F6'}
+        }
+      )
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Create Your First Document
+
+Start authoring right away.
+
+<Steps>
+  <Step title="New Document" icon="plus">
+    Click **New Doc** in the sidebar and choose a template.
+  </Step>
+  <Step title="Add Content" icon="edit-3">
+    Use the MDX editor to write markdown, add components, and preview live.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Hit **Publish** to make it live at a custom URL.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Save frequently—auto-save runs every 30 seconds, but manual saves ensure no losses.
+</Callout>
+
+## Interface Tour
+
+Key areas of the lnce ali dashboard:
+
+<Columns cols={2}>
+  <Card title="Sidebar Navigation" icon="menu" href="/introduction">
+    Access workspaces, docs, settings, and analytics quickly.
+  </Card>
+  <Card title="Editor Panel" icon="edit-3" href="/guides">
+    Real-time MDX editing with live preview and component library.
+  </Card>
+  <Card title="Preview Pane" icon="eye" href="/authentication">
+    See changes instantly without leaving the editor.
+  </Card>
+  <Card title="Publish Controls" icon="globe" href="/configuration">
+    Deploy docs with custom domains and SEO settings.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your workspace with advanced auth options.
+  </Card>
+  <Card title="Advanced Guides" icon="book-open" href="/guides">
+    Dive into collaboration and custom components.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Automate workflows with full API access.
+  </Card>
+</Columns>
